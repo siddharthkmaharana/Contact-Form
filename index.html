@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <header class="header">
+      <div class="header-tag">Contact Form</div>
+      <h1 class="header-title">Get In Touch</h1>
+      <p class="header-sub">Fill out the form below — we'll validate before we proceed.</p>
+    </header>
+
+    <main class="form-card">
+
+      <!-- Success Banner (hidden by default) -->
+      <div class="success-banner" id="successBanner" aria-live="polite">
+        <span class="success-icon">✓</span>
+        <div>
+          <strong>Message Sent!</strong>
+          <p>Thanks for reaching out. We'll get back to you shortly.</p>
+        </div>
+        <button class="success-close" id="successClose" aria-label="Close">✕</button>
+      </div>
+
+      <form id="contactForm" novalidate>
+
+        <!-- Name Field -->
+        <div class="field-group" id="nameGroup">
+          <label for="name" class="field-label">Full Name <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="field-input"
+              placeholder="Siddharth Kumar Maharana"
+              autocomplete="name"
+              aria-describedby="nameError"
+            />
+            <span class="input-icon">👤</span>
+          </div>
+          <span class="error-msg" id="nameError" role="alert"></span>
+        </div>
+
+        <!-- Email Field -->
+        <div class="field-group" id="emailGroup">
+          <label for="email" class="field-label">Email Address <span class="required">*</span></label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="field-input"
+              placeholder="siddharthk.maharana@example.com"
+              autocomplete="email"
+              aria-describedby="emailError"
+            />
+            <span class="input-icon">✉</span>
+          </div>
+          <span class="error-msg" id="emailError" role="alert"></span>
+        </div>
+
+        <!-- Message Field -->
+        <div class="field-group" id="messageGroup">
+          <label for="message" class="field-label">Message <span class="required">*</span></label>
+          <textarea
+            id="message"
+            name="message"
+            class="field-input field-textarea"
+            placeholder="Write your message here..."
+            rows="5"
+            aria-describedby="messageError"
+          ></textarea>
+          <div class="char-count"><span id="charCount">0</span> / 500</div>
+          <span class="error-msg" id="messageError" role="alert"></span>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="reset" class="btn-reset" id="resetBtn">Clear</button>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+
+      </form>
+    </main>
+
+    <footer class="footer">
+      <p>Client-side validation only — no data is transmitted.</p>
+    </footer>
+
+  </div>
+
+  <script src="js/validate.js"></script>
+</body>
+</html>
